@@ -1,5 +1,10 @@
 # Changelog
 
+## 02/12/2026
+
+- Novo projeto: Calculadora DCA (bitcoin, ouro e principais criptomoedas, preços atualizados de
+  hora em hora), com página de prévia interativa e card na lista de projetos.
+
 ## 08/11/2026
 
 - Página da Calculadora Solar atualizada para a versão 2.0 do app (dados reais de irradiação,

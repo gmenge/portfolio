@@ -173,6 +173,7 @@
                     'Desarrollo software y rutinas de automatización a medida para eliminar procesos manuales y desbloquear la eficiencia operativa de tu negocio. Mi enfoque es transformar problemas operativos en soluciones tecnológicas prácticas, integradas y escalables.'],
         'Clique em um projeto para ver a prévia interativa e o repositório:': ['Click a project to see the interactive preview and the repository:', 'Haz clic en un proyecto para ver la vista previa interactiva y el repositorio:'],
         'Calculadora Solar': ['Solar Calculator', 'Calculadora Solar'],
+        'Calculadora DCA': ['DCA Calculator', 'Calculadora DCA'],
         'Produção ao vivo • C++ / Qt': ['Live production • C++ / Qt', 'Producción en vivo • C++ / Qt'],
         'Gerenciamento • Python': ['Management • Python', 'Gestión • Python'],
         'Automação • Python': ['Automation • Python', 'Automatización • Python'],
@@ -192,6 +193,7 @@
         'Voltar ao Site': ['Back to the Site', 'Volver al Sitio'],
         // Páginas de projeto
         'Calculadora Solar | Gabriel Menge': ['Solar Calculator | Gabriel Menge', 'Calculadora Solar | Gabriel Menge'],
+        'Calculadora DCA | Gabriel Menge': ['DCA Calculator | Gabriel Menge', 'Calculadora DCA | Gabriel Menge'],
         'Voltar ao portfólio': ['Back to portfolio', 'Volver al portafolio'],
         'Ver repositório': ['View repository', 'Ver repositorio'],
         'Abrir o app': ['Open the app', 'Abrir la app'],
