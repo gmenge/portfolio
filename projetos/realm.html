@@ -28,8 +28,18 @@
         .controles { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 0.85em; color: var(--muted); margin-top: 12px; }
         .controles b { color: var(--text); font-family: var(--mono); font-weight: 500; }
         .janela.cheia .jogo { aspect-ratio: auto; flex: 1; }
-        .aviso-celular { display: none; }
-        @media (hover: none) and (pointer: coarse) { .aviso-celular { display: block; } }
+        .aviso-celular, .controles-toque { display: none; }
+        @media (hover: none) and (pointer: coarse) {
+            .aviso-celular { display: block; }
+            .controles-toque { display: flex; }
+            .so-pc { display: none; }
+        }
+        @media (max-width: 600px) {
+            .capa { gap: 8px; padding: 10px; }
+            .capa h3 { font-size: 1.25em; }
+            .capa p { display: none; }
+            .jogar { padding: 10px 20px; font-size: 0.98em; }
+        }
     </style>
     <script src="../i18n.js"></script>
     <script src="i18n/realm.js"></script>
@@ -62,15 +72,18 @@
                         <h3>REALM</h3>
                         <p>Crie seu herói, explore os Campos de Trigo, enfrente monstros e recolha o que eles deixam cair.</p>
                         <button type="button" class="jogar" id="jogar"><i class="fa-solid fa-play"></i> Jogar demonstração</button>
-                        <small>Cerca de 70 MB na primeira vez · teclado e mouse</small>
-                        <small class="aviso-celular">No celular o jogo abre, mas precisa de teclado para jogar.</small>
+                        <small class="so-pc">Cerca de 75 MB na primeira vez · teclado e mouse</small>
+                        <small class="aviso-celular">Cerca de 75 MB · abre em tela cheia, na horizontal</small>
                     </div>
                 </div>
             </div>
             <div class="pe-janela">
                 <button type="button" class="botao-cheia" id="botao-cheia"><i class="fa-solid fa-expand"></i> Tela cheia</button>
             </div>
-            <div class="controles">
+            <div class="controles controles-toque">
+                <span><b>Joystick</b> andar</span><span><b>Botão grande</b> atacar</span><span><b>Botões menores</b> habilidades</span><span><b>Frasco</b> poção</span><span><b>Pegar</b> itens no chão</span>
+            </div>
+            <div class="controles so-pc">
                 <span><b>W A S D</b> andar</span><span><b>Mouse</b> mirar</span><span><b>1, 2…</b> habilidades</span><span><b>F</b> pegar itens</span><span><b>I</b> inventário</span><span><b>C</b> personagem</span><span><b>Esc</b> menu</span>
             </div>
         </section>
@@ -93,10 +106,11 @@
     <footer><p>&copy; 2026 Gabriel Menge. Todos os direitos reservados.</p></footer>
 
     <script>
-        // A demo (Godot, ~70 MB) só carrega quando o visitante clica em Jogar.
+        // A demo (Godot, ~75 MB) só carrega quando o visitante clica em Jogar.
         const jogo = document.getElementById('jogo');
         const janela = document.getElementById('janela-jogo');
         const botaoCheia = document.getElementById('botao-cheia');
+        const toque = matchMedia('(hover: none) and (pointer: coarse)').matches;
         document.getElementById('jogar').onclick = () => {
             const f = document.createElement('iframe');
             f.src = 'realm-demo/index.html';
@@ -105,6 +119,8 @@
             document.getElementById('capa').remove();
             jogo.appendChild(f);
             f.addEventListener('load', () => f.focus());
+            // No celular o jogo tem joystick e botões na tela: já abre em tela cheia, deitado.
+            if (toque && !janela.classList.contains('cheia')) alternarCheia();
         };
         async function alternarCheia() {
             const ligar = !janela.classList.contains('cheia');
@@ -115,6 +131,9 @@
                 if (ligar && document.documentElement.requestFullscreen && !document.fullscreenElement) await document.documentElement.requestFullscreen();
                 else if (!ligar && document.fullscreenElement) await document.exitFullscreen();
             } catch (e) { /* sem tela cheia no navegador: fica a janela ampliada */ }
+            if (ligar && toque && screen.orientation && screen.orientation.lock) {
+                screen.orientation.lock('landscape').catch(() => { /* iPhone e alguns navegadores não travam */ });
+            }
             const f = jogo.querySelector('iframe');
             if (f) f.focus();
         }

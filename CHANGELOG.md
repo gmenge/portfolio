@@ -9,6 +9,8 @@
 - Novo projeto: Realm (RPG de ação em Godot), com demonstração jogável no navegador limitada ao
   primeiro mapa.
 - Card de roadmap: app de acesso remoto (em planejamento).
+- Demonstração do Realm no celular: joystick e botões na tela, abre em tela cheia na horizontal.
+  Machado do bárbaro corrigido e carregamento do mapa mais leve (sem travadas ao entrar).
 
 ## 02/12/2026
 
