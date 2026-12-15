@@ -1,5 +1,12 @@
 # Changelog
 
+## 15/12/2026
+
+- Novo projeto: EasyDesk (acesso remoto para Windows, portátil e sem servidor), no lugar do card
+  de roadmap "Acesso Remoto". A página tem uma simulação interativa dos dois PCs (código de
+  convite, aprovação, barra vermelha e visualizador com controle de mouse e teclado), link para o
+  repositório e para baixar o .exe.
+
 ## 14/12/2026
 
 - Novo visual (tema escuro Grafite + Esmeralda): fonte Inter, menu fixo translúcido, topo com

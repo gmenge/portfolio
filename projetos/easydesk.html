@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0b">
+    <title>EasyDesk | Gabriel Menge</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="projeto.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <style>
+        /* ---------- Simulação: dois PCs lado a lado ---------- */
+        .ed { display: flex; gap: 16px; padding: 12px 16px 14px; background: #101114; font: 13px 'Segoe UI', system-ui, sans-serif; color: #1f2430; }
+        .ed-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+        .ed-rotulo { color: #a1a1aa; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 7px; height: 20px; }
+        .ed-rotulo b { color: #ededef; font-weight: 600; }
+        .ed-rotulo i { color: #34d399; }
+        .ed-tela { position: relative; flex: 1; border-radius: 6px; overflow: hidden; border: 1px solid #2a2a30; background: #000; }
+        .ed-tela > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+        #deskA { cursor: none; }
+
+        /* Janela do EasyDesk (tema claro do app real) */
+        .ed-win { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); width: 430px; background: #f7f8fa; border-radius: 8px; box-shadow: 0 18px 40px rgba(0,0,0,.45); overflow: hidden; }
+        .ed-win-barra { height: 30px; background: #fff; border-bottom: 1px solid #e2e6ed; display: flex; align-items: center; padding-left: 10px; gap: 7px; font-size: 12px; color: #1f2430; }
+        .ed-win-barra .x { margin-left: auto; width: 40px; height: 100%; display: flex; align-items: center; justify-content: center; color: #8a94a6; }
+        .ed-ico { width: 14px; height: 14px; border-radius: 3px; background: #3b82f6; position: relative; }
+        .ed-ico::after { content: ''; position: absolute; left: 3px; top: 3px; width: 8px; height: 6px; border: 1.5px solid #fff; border-radius: 1px; }
+        .ed-corpo { padding: 18px 22px 20px; }
+        .ed-titulo { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+        .ed-sub { color: #8a94a6; margin: 2px 0 14px; }
+        .ed-cap { font-size: 10.5px; font-weight: 700; color: #8a94a6; letter-spacing: .06em; margin-bottom: 4px; }
+        .ed input[type=text] { width: 100%; margin: 0 0 12px; padding: 7px 9px; font: 14px 'Segoe UI', system-ui, sans-serif; color: #1f2430; background: #fff; border: 1px solid #e2e6ed; border-radius: 6px; }
+        .ed input[type=text]:focus { outline: 2px solid rgba(59,130,246,.35); border-color: #3b82f6; }
+        .ed input.codigo { font: 600 12.5px Consolas, 'Cascadia Mono', monospace; letter-spacing: .02em; margin: 0; flex: 1; min-width: 0; }
+        .ed input[type=text]:disabled { background: #f3f5f8; color: #8a94a6; }
+        .ed input[type=checkbox] { width: 14px; height: 14px; padding: 0; margin: 0; border-radius: 3px; accent-color: #3b82f6; flex-shrink: 0; }
+        .ed-barra input[type=checkbox] { accent-color: #fff; }
+        .ed input[type=range] { padding: 0; border: 0; background: transparent; }
+        .ed-escolha { width: 100%; display: flex; align-items: stretch; text-align: left; background: #fff; border: 1px solid #e2e6ed; border-radius: 8px; padding: 0; margin-bottom: 10px; cursor: pointer; overflow: hidden; font: inherit; color: inherit; }
+        .ed-escolha:hover { background: #f9fafc; border-color: #cfd6e1; }
+        .ed-escolha .faixa { width: 5px; flex-shrink: 0; }
+        .ed-escolha .txt { padding: 11px 14px; }
+        .ed-escolha b { display: block; font-size: 15px; }
+        .ed-escolha span { color: #8a94a6; font-size: 12px; }
+        .ed-linha { display: flex; gap: 8px; align-items: center; }
+        .ed-btn { font: 600 13px 'Segoe UI', system-ui, sans-serif; border-radius: 6px; padding: 7px 14px; cursor: pointer; border: 1px solid #e2e6ed; background: #fff; color: #1f2430; white-space: nowrap; }
+        .ed-btn:hover:not(:disabled) { background: #f3f5f8; }
+        .ed-btn:disabled { opacity: .45; cursor: default; }
+        .ed-btn.pri { background: #3b82f6; border-color: #3b82f6; color: #fff; padding: 9px 18px; }
+        .ed-btn.pri:hover:not(:disabled) { background: #256ee6; }
+        .ed-btn.ok { background: #2ba96b; border-color: #2ba96b; color: #fff; }
+        .ed-btn.ok:hover:not(:disabled) { background: #24945d; }
+        .ed-mini { display: flex; gap: 10px; margin-top: 4px; }
+        .ed-mini .ed-btn { font-weight: 500; font-size: 12px; padding: 5px 10px; }
+        .ed-nota { color: #8a94a6; font-size: 11.5px; margin-top: 10px; line-height: 1.45; }
+        .ed-h { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+        .ed-passo { margin: 0 0 6px; line-height: 1.45; }
+        .ed-cont { color: #8a94a6; font-size: 12px; margin: 6px 0 8px; min-height: 16px; }
+        .ed-status { font-size: 12.5px; color: #3b82f6; min-height: 18px; margin-top: 8px; }
+        .ed-status.err { color: #e5484d; }
+        .ed-status.ok { color: #2ba96b; }
+        .ed-check { font: 700 18px Consolas, monospace; color: #1f2430; margin-top: 6px; min-height: 22px; }
+        .ed-rodape { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+
+        /* Diálogo de aprovação */
+        .ed-dlg { position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); width: 390px; background: #fff; border-radius: 8px; box-shadow: 0 22px 60px rgba(0,0,0,.6); overflow: hidden; z-index: 5; animation: ed-pop .18s ease-out; }
+        @keyframes ed-pop { from { transform: translate(-50%, -47%) scale(.98); } }
+        .ed-dlg .ed-corpo { padding: 14px 18px 16px; }
+        .ed-dlg .t1 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+        .ed-dlg .pq { font-size: 11px; color: #8a94a6; }
+        .ed-dlg .num { font: 700 20px Consolas, monospace; margin: 4px 0 0; }
+        .ed-dlg label { display: flex; align-items: center; gap: 7px; margin: 3px 0; cursor: pointer; font-size: 12.5px; }
+        .ed-dlg label.off { color: #8a94a6; cursor: default; }
+        .ed-dlg .aviso { color: #b00000; font-size: 11.5px; margin: 8px 0 4px; line-height: 1.4; }
+        .ed-dlg .ed-rodape .ed-btn { padding: 8px 20px; }
+
+        /* Barra vermelha da sessão (PC compartilhado) */
+        .ed-barra { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 544px; height: 32px; background: #960000; color: #fff; display: flex; align-items: center; gap: 8px; padding: 0 5px 0 10px; font-size: 11.5px; z-index: 4; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+        .ed-barra .quem { font-weight: 700; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ed-barra label { display: flex; align-items: center; gap: 4px; cursor: pointer; flex-shrink: 0; }
+        .ed-barra label.off { opacity: .5; cursor: default; }
+        .ed-barra button { font: 600 11px 'Segoe UI', system-ui, sans-serif; background: #fff; color: #960000; border: 0; border-radius: 4px; padding: 5px 8px; cursor: pointer; flex-shrink: 0; }
+
+        /* Visualizador (PC de quem ajuda) */
+        .ed-viewer { position: absolute; inset: 0; background: #121316; display: flex; flex-direction: column; z-index: 3; }
+        .ed-tool { height: 36px; background: #1e2024; display: flex; align-items: center; gap: 6px; padding: 0 8px; color: #e6e8ec; font-size: 11.5px; flex-shrink: 0; }
+        .ed-tool button { font: 600 11.5px 'Segoe UI', system-ui, sans-serif; background: #34383e; color: #e6e8ec; border: 0; border-radius: 4px; padding: 5px 9px; cursor: pointer; white-space: nowrap; }
+        .ed-tool button:hover { background: #444950; }
+        .ed-tool button.verm { background: #e5484d; color: #fff; }
+        .ed-tool input[type=range] { width: 70px; accent-color: #3b82f6; }
+        .ed-tool .perm { color: #9aa3b2; margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+        .ed-stats { position: absolute; right: 8px; bottom: 8px; z-index: 2; font: 11px Consolas, monospace; color: #7ee2a8; background: rgba(0,0,0,.6); padding: 3px 8px; border-radius: 999px; pointer-events: none; }
+        .ed-remota { position: relative; flex: 1; outline: none; }
+        .ed-remota canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+        .ed-remota:focus-visible { box-shadow: inset 0 0 0 2px #3b82f6; }
+
+        .ed-toast { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); background: rgba(20,22,26,.92); color: #fff; padding: 8px 14px; border-radius: 6px; font-size: 12px; z-index: 9; pointer-events: none; opacity: 0; transition: opacity .25s; white-space: nowrap; }
+        .ed-toast.on { opacity: 1; }
+        .ed [hidden] { display: none !important; }
+
+        .dicas { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 0.85em; color: var(--muted); margin-top: 12px; }
+        .dicas b { color: var(--text); font-weight: 600; }
+    </style>
+    <script src="../i18n.js"></script>
+    <script src="i18n/easydesk.js"></script>
+</head>
+<body>
+    <div class="topo-projeto"><a class="voltar" href="../index.html#projects"><i class="fa-solid fa-arrow-left"></i> Voltar ao portfólio</a><div data-idioma></div></div>
+
+    <main>
+        <section class="projeto-intro">
+            <h2><i class="fa-solid fa-desktop"></i> EasyDesk</h2>
+            <p data-t="ed.intro">Acesso remoto para Windows, portátil e sem servidor: um único <strong>.exe de cerca de 100 KB</strong>, sem instalação e sem conta. Quem precisa de ajuda envia <strong>um único código</strong>; os dois PCs se conectam direto por UDP criptografado e nada é compartilhado até a pessoa clicar em <strong>Permitir</strong>. Tela em tempo real a 30–60 fps, com controle de mouse e teclado só quando autorizado.</p>
+            <div class="tags">
+                <span class="tag">C# 5</span><span class="tag">.NET Framework 4.8</span><span class="tag">WinForms</span><span class="tag">Win32 / GDI</span><span class="tag">UDP P2P</span><span class="tag">STUN</span><span class="tag">ECDH P-256</span><span class="tag">AES-256 + HMAC</span>
+            </div>
+            <div class="acoes">
+                <a class="botao botao-app" href="https://github.com/gmenge/EasyDesk/releases/latest" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> Baixar o .exe</a>
+                <a class="botao botao-repo" href="https://github.com/gmenge/EasyDesk" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Ver repositório</a>
+            </div>
+        </section>
+
+        <section class="demo">
+            <h2><i class="fa-solid fa-hand-pointer"></i> Experimente</h2>
+            <p class="aviso-demo">Simulação interativa dos dois lados de uma sessão: à esquerda o PC de quem pede ajuda, à direita o de quem ajuda. Nenhuma conexão é feita. A interface do app é em inglês, como no programa real.</p>
+
+            <div class="janela">
+                <div class="janela-barra">
+                    <div class="janela-titulo"><i class="fa-solid fa-desktop" style="color:#3b82f6"></i> EasyDesk — Simulação</div>
+                    <div class="janela-controles"><span>&#8212;</span><span>&#9744;</span><span>&#10005;</span></div>
+                </div>
+                <div class="janela-corpo palco">
+                    <div class="ed app" id="ed">
+                        <div class="ed-col">
+                            <div class="ed-rotulo"><i class="fa-solid fa-user"></i> <span>PC de quem pede ajuda</span> <b id="rotA">(Ana)</b></div>
+                            <div class="ed-tela" id="telaA">
+                                <canvas id="deskA" width="552" height="584"></canvas>
+                                <div class="ed-win" id="winA"></div>
+                                <div class="ed-barra" id="barA" hidden></div>
+                                <div class="ed-dlg" id="dlgA" hidden></div>
+                                <div class="ed-toast" id="toastA"></div>
+                            </div>
+                        </div>
+                        <div class="ed-col">
+                            <div class="ed-rotulo"><i class="fa-solid fa-headset"></i> <span>PC de quem ajuda</span> <b id="rotB">(Bruno)</b></div>
+                            <div class="ed-tela" id="telaB">
+                                <canvas id="deskB" width="552" height="584"></canvas>
+                                <div class="ed-win" id="winB"></div>
+                                <div class="ed-viewer" id="viewer" hidden>
+                                    <div class="ed-tool">
+                                        <button type="button" class="verm" id="vDisc">Disconnect</button>
+                                        <button type="button" id="vRef">Refresh</button>
+                                        <button type="button" id="vClip">Send clipboard</button>
+                                        <span>Quality</span><input type="range" id="vQ" min="30" max="85" value="55">
+                                        <span class="perm" id="vPerm"></span>
+                                    </div>
+                                    <div class="ed-remota" id="remota" tabindex="0"><canvas id="remCanvas" width="552" height="548"></canvas><span class="ed-stats" id="vStats"></span></div>
+                                </div>
+                                <div class="ed-toast" id="toastB"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="dicas">
+                <span><b>1.</b> Ana: Share this PC → Copy</span><span><b>2.</b> Bruno: Control a PC → Paste → Connect</span><span><b>3.</b> Ana: escolha as permissões e clique em Allow</span><span><b>4.</b> Bruno: mova o mouse e digite no visualizador</span>
+            </div>
+        </section>
+
+        <section class="recursos">
+            <h2><i class="fa-solid fa-list-check"></i> Recursos</h2>
+            <ul>
+                <li>Um único código de convite, válido por 10 minutos e para uma sessão, sem servidor intermediário</li>
+                <li>Conexão direta entre os PCs com STUN e UDP hole punching; também funciona só na rede local</li>
+                <li>Criptografia de ponta a ponta: ECDH P-256 vinculado ao código, AES-256 + HMAC-SHA256 em cada pacote e proteção contra replay</li>
+                <li>Tela em tempo real: captura sem cópias de memória, envio só das áreas que mudaram e qualidade adaptada à conexão</li>
+                <li>Consentimento explícito: janela de aprovação com número de verificação e permissões separadas para ver, controlar e colar texto</li>
+                <li>Barra vermelha sempre visível e atalho Ctrl+Alt+End para encerrar na hora; durante a sessão as permissões só podem ser reduzidas</li>
+                <li>Opção de reiniciar como administrador, pelo UAC do Windows, para operar janelas administrativas</li>
+                <li>Compilado com o csc.exe que já vem no Windows, sem NuGet nem DLLs, com testes automáticos que incluem uma sessão real ponta a ponta</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer><p>&copy; 2026 Gabriel Menge. Todos os direitos reservados.</p></footer>
+
+    <script>
+    (function () {
+        const $ = (id) => document.getElementById(id);
+        const W = 552, H = 584;                 // tamanho de cada "monitor" (px do app)
+        const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        // ---------- estado ----------
+        const S = {
+            nomeA: 'Ana', nomeB: 'Bruno',
+            a: 'inicio', b: 'inicio',
+            codigo: '', clip: '', cheque: '',
+            perms: 1,                            // 1 ver, 2 controlar, 4 área de transferência
+            cursor: { x: 300, y: 330 },
+            nota: 'Hi! Could you help me set up the printer?\n',
+            notaFoco: false,
+            q: 55,
+        };
+        const timers = [];
+        const depois = (ms, f) => { const t = setTimeout(f, ms); timers.push(t); return t; };
+        const limpar = () => { while (timers.length) clearTimeout(timers.pop()); };
+
+        // ---------- código de convite (formato real: EZ1 + base32 Crockford) ----------
+        const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+        function novoCodigo() {
+            let s = '';
+            const r = new Uint8Array(40); crypto.getRandomValues(r);
+            for (const b of r) s += B32[b & 31];
+            return 'EZ1-' + s.match(/.{5}/g).join('-');
+        }
+        function novoCheque() {
+            const r = new Uint32Array(1); crypto.getRandomValues(r);
+            const n = String(r[0] % 1000000).padStart(6, '0');
+            return n.slice(0, 3) + ' ' + n.slice(3);
+        }
+
+        // ---------- avisos ----------
+        function toast(lado, txt) {
+            const el = $('toast' + lado);
+            el.textContent = txt; el.classList.add('on');
+            clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2600);
+        }
+
+        // ---------- janela do EasyDesk (os dois lados) ----------
+        const barra = '<div class="ed-win-barra"><span class="ed-ico"></span> EasyDesk<span class="x">&#10005;</span></div>';
+        function telaInicio(lado) {
+            const nome = lado === 'A' ? S.nomeA : S.nomeB;
+            return barra + `<div class="ed-corpo">
+                <div class="ed-titulo">EasyDesk</div>
+                <div class="ed-sub">Direct, consent-based remote help — no account, no server.</div>
+                <div class="ed-cap">YOUR DISPLAY NAME</div>
+                <input type="text" id="nome${lado}" value="${esc(nome)}" maxlength="40">
+                <button type="button" class="ed-escolha" id="share${lado}"><span class="faixa" style="background:#3b82f6"></span><span class="txt"><b>Share this PC</b><span>Get help — show your screen</span></span></button>
+                <button type="button" class="ed-escolha" id="ctrl${lado}"><span class="faixa" style="background:#2ba96b"></span><span class="txt"><b>Control a PC</b><span>Give help — view and control</span></span></button>
+                <div class="ed-mini"><button type="button" class="ed-btn" id="log${lado}">Session log</button><button type="button" class="ed-btn" id="adm${lado}">Restart as administrator</button></div>
+                <div class="ed-nota">The code is a one-time secret, valid for 10 minutes. Nothing is shared until you click Allow.</div>
+            </div>`;
+        }
+
+        function renderA() {
+            const w = $('winA');
+            w.hidden = S.a === 'sessao';
+            if (S.a === 'inicio') {
+                w.innerHTML = telaInicio('A');
+                ligarInicio('A');
+            } else if (S.a === 'compartilhando') {
+                w.innerHTML = barra + `<div class="ed-corpo">
+                    <div class="ed-h">Share this PC</div>
+                    <div class="ed-passo">Send this code to your helper (chat, email, text):</div>
+                    <div class="ed-linha"><input type="text" class="codigo" id="codA" readonly value="${S.codigo ? esc(S.codigo) : ''}" placeholder="Finding your address..."><button type="button" class="ed-btn" id="copiar" ${S.codigo ? '' : 'disabled'}>Copy</button></div>
+                    <div class="ed-cont" id="contA"></div>
+                    <div class="ed-passo">That is all you need to send. When your helper connects, a box will pop up asking you to Allow or Deny.</div>
+                    <div class="ed-status" id="stA">${S.codigo ? 'Waiting for your helper to connect...' : 'Contacting STUN servers...'}</div>
+                    <div class="ed-rodape"><span></span><button type="button" class="ed-btn" id="cancA">Cancel</button></div>
+                </div>`;
+                $('cancA').onclick = () => { fecharDialogo(); S.a = 'inicio'; S.codigo = ''; renderA(); if (S.b === 'conectando' || S.b === 'aguardando') { S.b = 'controlar'; renderB('The code was cancelled.', 'err'); } };
+                if (S.codigo) $('copiar').onclick = () => { S.clip = S.codigo; $('copiar').textContent = 'Copied'; toast('A', 'Code copied — now paste it on the right'); };
+            }
+        }
+
+        function ligarInicio(lado) {
+            $('nome' + lado).oninput = (e) => {
+                const v = e.target.value.trim() || (lado === 'A' ? 'Ana' : 'Bruno');
+                if (lado === 'A') S.nomeA = v; else S.nomeB = v;
+                $('rot' + lado).textContent = '(' + v + ')';
+            };
+            $('share' + lado).onclick = () => lado === 'A' ? compartilhar() : toast('B', 'In this demo, Ana shares and Bruno helps');
+            $('ctrl' + lado).onclick = () => lado === 'B' ? controlar() : toast('A', 'In this demo, Ana shares and Bruno helps');
+            $('log' + lado).onclick = () => toast(lado, '%APPDATA%\\EasyDesk\\sessions.log');
+            $('adm' + lado).onclick = () => toast(lado, 'Windows asks for UAC approval, then EasyDesk restarts elevated');
+        }
+
+        let contagem = null;
+        function compartilhar() {
+            S.a = 'compartilhando'; S.codigo = ''; renderA();
+            depois(700, () => {
+                S.codigo = novoCodigo(); renderA();
+                const fim = Date.now() + 10 * 60 * 1000;
+                clearInterval(contagem);
+                contagem = setInterval(() => {
+                    const el = $('contA'); if (!el || S.a !== 'compartilhando') { clearInterval(contagem); return; }
+                    const s = Math.max(0, Math.round((fim - Date.now()) / 1000));
+                    el.textContent = 'Code expires in ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+                }, 250);
+            });
+        }
+
+        function renderB(status, cls) {
+            const w = $('winB');
+            w.hidden = S.b === 'sessao';
+            $('viewer').hidden = S.b !== 'sessao';
+            if (S.b === 'inicio') {
+                w.innerHTML = telaInicio('B');
+                ligarInicio('B');
+            } else {
+                const ocupado = S.b === 'conectando' || S.b === 'aguardando';
+                w.innerHTML = barra + `<div class="ed-corpo">
+                    <div class="ed-h">Control a PC</div>
+                    <div class="ed-passo">Paste the code the other person sent you, then click Connect:</div>
+                    <div class="ed-linha"><input type="text" class="codigo" id="codB" placeholder="EZ1-....." ${ocupado ? 'disabled' : ''}><button type="button" class="ed-btn" id="colar" ${ocupado ? 'disabled' : ''}>Paste</button></div>
+                    <div style="margin-top:12px"><button type="button" class="ed-btn pri" id="conectar" ${ocupado ? 'disabled' : ''}>Connect</button></div>
+                    <div class="ed-check" id="chkB">${S.b === 'aguardando' ? 'Check number: ' + S.cheque : ''}</div>
+                    <div class="ed-status ${cls || ''}" id="stB">${esc(status || '')}</div>
+                    <div class="ed-rodape"><span></span><button type="button" class="ed-btn" id="cancB">Cancel</button></div>
+                </div>`;
+                const cod = $('codB');
+                if (S._codB) cod.value = S._codB;
+                cod.oninput = () => { S._codB = cod.value; };
+                $('colar').onclick = () => {
+                    if (!S.clip) { toast('B', 'Clipboard is empty — click Copy on the left first'); return; }
+                    cod.value = S._codB = S.clip;
+                };
+                $('conectar').onclick = conectar;
+                $('cancB').onclick = () => { limparConexao(); S.b = 'inicio'; renderB(); };
+            }
+        }
+
+        function controlar() { S.b = 'controlar'; S._codB = ''; renderB(); }
+
+        function limparConexao() {
+            limpar();
+            if (S.a === 'compartilhando' && !$('dlgA').hidden) {
+                fecharDialogo(); renderA(); toast('A', 'The helper cancelled the request.');
+            }
+        }
+
+        function conectar() {
+            const v = ($('codB').value || '').trim().toUpperCase();
+            if (!v) { renderB('Paste the code first.', 'err'); return; }
+            if (!/^EZ1-/.test(v)) { renderB('That is not an EasyDesk code.', 'err'); return; }
+            if (S.a !== 'compartilhando' || !S.codigo || v.replace(/\s/g, '') !== S.codigo) {
+                renderB('This code is not valid (checksum failed). Ask for a new one.', 'err'); return;
+            }
+            S.b = 'conectando'; renderB('Contacting STUN servers...');
+            depois(600, () => { renderB('Connecting directly to the other PC...'); });
+            depois(1400, () => {
+                S.cheque = novoCheque();
+                S.b = 'aguardando'; renderB('Waiting for the other person to allow the connection...');
+                const st = $('stA'); if (st) st.textContent = 'Incoming connection; waiting for request details...';
+                depois(250, abrirDialogo);
+            });
+        }
+
+        // ---------- diálogo de aprovação (PC de quem pede ajuda) ----------
+        let dlgTick = null;
+        function abrirDialogo() {
+            const d = $('dlgA');
+            d.innerHTML = '<div class="ed-win-barra"><span class="ed-ico"></span> EasyDesk - allow this connection?<span class="x">&#10005;</span></div>' +
+                `<div class="ed-corpo">
+                    <div class="t1">Someone wants to connect to your PC.</div>
+                    <div><b>Name: ${esc(S.nomeB)}</b></div>
+                    <div class="pq">(name chosen by the requester; not verified)</div>
+                    <div style="margin-top:4px">Connecting from IP: 203.0.113.24</div>
+                    <div class="num">Check number: ${S.cheque}</div>
+                    <div class="pq" style="margin-bottom:6px">Compare this number with the other person if you want to be sure.</div>
+                    <label class="off"><input type="checkbox" checked disabled> View my screen (always on)</label>
+                    <label><input type="checkbox" id="pCtrl" checked> Let them control mouse &amp; keyboard</label>
+                    <label><input type="checkbox" id="pClip"> Let them paste text into my clipboard</label>
+                    <div class="aviso">Only allow people you know. Never allow someone who contacted you unexpectedly claiming to be support, your bank or the police.</div>
+                    <div class="pq" id="dlgCont">Denies automatically in 30 s.</div>
+                    <div class="ed-rodape"><button type="button" class="ed-btn" id="negar">Deny</button><button type="button" class="ed-btn ok" id="permitir" disabled>Allow</button></div>
+                </div>`;
+            d.hidden = false;
+            $('negar').focus({ preventScroll: true });
+            const aberto = Date.now();
+            clearInterval(dlgTick);
+            dlgTick = setInterval(() => {
+                const ms = Date.now() - aberto;
+                if (ms >= 1000) $('permitir').disabled = false;          // armado após 1 s
+                const s = Math.max(0, Math.ceil((30000 - ms) / 1000));
+                $('dlgCont').textContent = 'Denies automatically in ' + s + ' s.';
+                if (ms >= 30000) responder(false);
+            }, 200);
+            $('negar').onclick = () => responder(false);
+            $('permitir').onclick = () => responder(true);
+        }
+        function fecharDialogo() { clearInterval(dlgTick); $('dlgA').hidden = true; $('dlgA').innerHTML = ''; }
+
+        function responder(ok) {
+            const pc = $('pCtrl') && $('pCtrl').checked, pk = $('pClip') && $('pClip').checked;
+            fecharDialogo();
+            if (!ok) {
+                S.a = 'inicio'; S.codigo = ''; renderA(); toast('A', 'You denied the connection.');
+                S.b = 'controlar'; renderB('The other person denied the connection.', 'err');
+                return;
+            }
+            S.perms = 1 | (pc ? 2 : 0) | (pk ? 4 : 0);
+            iniciarSessao();
+        }
+
+        // ---------- sessão ----------
+        function iniciarSessao() {
+            S.a = 'sessao'; S.b = 'sessao'; S.notaFoco = false;
+            renderA(); renderB();
+            const b = $('barA');
+            b.innerHTML = `<span class="quem">&#9679;&nbsp; ${esc(S.nomeB)} is connected to this PC</span>
+                <label id="lbCtrl"><input type="checkbox" id="bCtrl"> Control</label>
+                <label id="lbClip"><input type="checkbox" id="bClip"> Clipboard</label>
+                <button type="button" id="bEnd">End session (Ctrl+Alt+End)</button>`;
+            b.hidden = false;
+            atualizarBarra();
+            // Permissões só podem ser reduzidas: a caixa desmarcada fica desativada.
+            ['bCtrl', 'bClip'].forEach((id) => {
+                $(id).onchange = (e) => {
+                    if (e.target.checked) { e.target.checked = false; return; }
+                    S.perms &= id === 'bCtrl' ? ~2 : ~4;
+                    if (!(S.perms & 2)) S.notaFoco = false;
+                    atualizarBarra(); atualizarPerm();
+                    toast('B', id === 'bCtrl' ? 'Control was turned off by the other side' : 'Clipboard was turned off by the other side');
+                };
+            });
+            $('bEnd').onclick = () => encerrar('A');
+            atualizarPerm();
+            $('remota').focus({ preventScroll: true });
+            toast('B', (S.perms & 2) ? 'Connected — move the mouse and type in the viewer' : 'Connected — view only');
+        }
+        function atualizarBarra() {
+            const c = !!(S.perms & 2), k = !!(S.perms & 4);
+            $('bCtrl').checked = c; $('bCtrl').disabled = !c; $('lbCtrl').classList.toggle('off', !c);
+            $('bClip').checked = k; $('bClip').disabled = !k; $('lbClip').classList.toggle('off', !k);
+        }
+        function atualizarPerm() {
+            let s = (S.perms & 2) ? 'Control enabled' : 'View only';
+            if (S.perms & 4) s += ' + clipboard';
+            $('vPerm').textContent = s;
+        }
+        function encerrar(quem) {
+            if (S.a !== 'sessao') return;
+            $('barA').hidden = true;
+            S.a = 'inicio'; S.b = 'inicio'; S.codigo = ''; S.clip = ''; S._codB = '';
+            renderA(); renderB();
+            toast('A', quem === 'A' ? 'Session ended.' : 'The other side ended the session.');
+            toast('B', quem === 'B' ? 'Session ended.' : 'The other side ended the session.');
+        }
+
+        $('vDisc').onclick = () => encerrar('B');
+        $('vRef').onclick = () => { forcarQuadro = 6; toast('B', 'Full frame requested'); };
+        $('vClip').onclick = () => {
+            if (!(S.perms & 4)) { toast('B', 'Clipboard sharing was not granted by the other side.'); return; }
+            toast('B', 'Clipboard text sent'); toast('A', 'Bruno pasted text into your clipboard');
+        };
+        $('vQ').oninput = (e) => { S.q = +e.target.value; };
+
+        document.addEventListener('keydown', (e) => {
+            if (S.a === 'sessao' && e.ctrlKey && e.altKey && e.key === 'End') { e.preventDefault(); encerrar('A'); }
+        });
+
+        // ---------- desenho da área de trabalho ----------
+        function papel(ctx, w, h, c1, c2) {
+            const g = ctx.createLinearGradient(0, 0, w, h);
+            g.addColorStop(0, c1); g.addColorStop(1, c2);
+            ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+            const r = ctx.createRadialGradient(w * 0.72, h * 0.62, 10, w * 0.72, h * 0.62, w * 0.6);
+            r.addColorStop(0, 'rgba(255,255,255,0.22)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = r; ctx.fillRect(0, 0, w, h);
+        }
+        function barraTarefas(ctx, w, h) {
+            ctx.fillStyle = 'rgba(22,26,34,0.88)'; ctx.fillRect(0, h - 34, w, 34);
+            const cores = ['#3b82f6', '#f5c542', '#2ba96b', '#e5484d', '#9b6bff'];
+            const x0 = w / 2 - (cores.length * 30) / 2;
+            cores.forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.roundRect(x0 + i * 30 + 6, h - 26, 18, 18, 4); ctx.fill(); });
+            const d = new Date();
+            ctx.fillStyle = '#e6e8ec'; ctx.font = '11px Segoe UI, sans-serif'; ctx.textAlign = 'right';
+            ctx.fillText(String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), w - 12, h - 13);
+            ctx.textAlign = 'left';
+        }
+        const NOTA = { x: 36, y: 70, w: 300, h: 220 };
+        function blocoDeNotas(ctx, foco) {
+            const { x, y, w, h } = NOTA;
+            ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(x + 4, y + 6, w, h);
+            ctx.fillStyle = '#fff'; ctx.fillRect(x, y, w, h);
+            ctx.fillStyle = '#f3f3f3'; ctx.fillRect(x, y, w, 26);
+            ctx.fillStyle = '#1f2430'; ctx.font = '11.5px Segoe UI, sans-serif';
+            ctx.fillText('Notes.txt - Notepad', x + 10, y + 17);
+            ctx.fillStyle = '#8a94a6'; ctx.fillText('—   ☐   ✕', x + w - 70, y + 17);
+            ctx.fillStyle = foco ? '#3b82f6' : '#e2e6ed'; ctx.fillRect(x, y + 26, w, 1);
+            ctx.font = '13px Consolas, monospace'; ctx.fillStyle = '#1f2430';
+            const linhas = [];
+            S.nota.split('\n').forEach((l) => { do { linhas.push(l.slice(0, 36)); l = l.slice(36); } while (l.length); });
+            const vis = linhas.slice(-11);
+            vis.forEach((l, i) => ctx.fillText(l, x + 10, y + 46 + i * 16));
+            if (foco && Math.floor(performance.now() / 530) % 2 === 0) {
+                const ult = vis[vis.length - 1] || '';
+                const cx = x + 10 + ctx.measureText(ult).width, cy = y + 46 + (vis.length - 1) * 16;
+                ctx.fillRect(cx + 1, cy - 11, 1.5, 14);
+            }
+        }
+        function seta(ctx, x, y) {
+            ctx.save(); ctx.translate(x, y);
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 17); ctx.lineTo(4.5, 13); ctx.lineTo(8, 20); ctx.lineTo(10.5, 19);
+            ctx.lineTo(7, 12); ctx.lineTo(12.5, 12); ctx.closePath();
+            ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = '#000'; ctx.stroke();
+            ctx.restore();
+        }
+        // Tela do PC compartilhado; no visualizador também aparece a barra vermelha (faz parte da tela capturada)
+        function desenharHost(ctx, comBarra) {
+            papel(ctx, W, H, '#0b3d91', '#1f6fd1');
+            blocoDeNotas(ctx, S.notaFoco && S.a === 'sessao');
+            barraTarefas(ctx, W, H);
+            if (comBarra) {
+                ctx.fillStyle = '#960000'; ctx.fillRect(W / 2 - 250, 0, 500, 32);
+                ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Segoe UI, sans-serif';
+                ctx.fillText('●  ' + S.nomeB + ' is connected to this PC', W / 2 - 238, 20);
+                ctx.fillRect(W / 2 + 92, 7, 150, 18);
+            }
+            seta(ctx, S.cursor.x, S.cursor.y);
+        }
+
+        const deskA = $('deskA').getContext('2d');
+        const deskB = $('deskB').getContext('2d');
+        const rem = $('remCanvas'); const remCtx = rem.getContext('2d');
+        const off = document.createElement('canvas'); const offCtx = off.getContext('2d');
+        const RW = rem.width, RH = rem.height;
+        const esc2 = Math.min(RW / W, RH / H), ox = (RW - W * esc2) / 2, oy = (RH - H * esc2) / 2;
+        let forcarQuadro = 0;
+
+        function desenharB() {
+            papel(deskB, W, H, '#123f2b', '#2ba96b');
+            barraTarefas(deskB, W, H);
+        }
+
+        // ---------- entrada: mouse local (Ana) e remoto (Bruno) ----------
+        function ponto(canvas, e) {
+            const r = canvas.getBoundingClientRect();
+            return { x: (e.clientX - r.left) * canvas.width / r.width, y: (e.clientY - r.top) * canvas.height / r.height };
+        }
+        $('deskA').addEventListener('pointermove', (e) => { const p = ponto($('deskA'), e); S.cursor.x = p.x; S.cursor.y = p.y; });
+        // Ana clicando fora do Bloco de notas tira o foco dele (como num PC de verdade)
+        $('deskA').addEventListener('pointerdown', (e) => {
+            const p = ponto($('deskA'), e);
+            if (!dentroNota(p.x, p.y)) S.notaFoco = false;
+        });
+
+        const remota = $('remota');
+        let ultimoAviso = 0;
+        function semControle() {
+            if (performance.now() - ultimoAviso > 3000) { ultimoAviso = performance.now(); toast('B', 'View only: control was not granted'); }
+        }
+        function paraHost(e) {
+            const p = ponto(rem, e);
+            return { x: Math.min(W - 1, Math.max(0, (p.x - ox) / esc2)), y: Math.min(H - 1, Math.max(0, (p.y - oy) / esc2)) };
+        }
+        let ultimoMov = 0;
+        remota.addEventListener('pointermove', (e) => {
+            if (S.b !== 'sessao' || !(S.perms & 2)) return;
+            const agora = performance.now(); if (agora - ultimoMov < 12) return;  // como no app: ~12 ms
+            ultimoMov = agora;
+            const p = paraHost(e); S.cursor.x = p.x; S.cursor.y = p.y;
+        });
+        remota.addEventListener('pointerdown', (e) => {
+            if (S.b !== 'sessao') return;
+            remota.focus({ preventScroll: true });
+            if (!(S.perms & 2)) { semControle(); return; }
+            const p = paraHost(e); S.cursor.x = p.x; S.cursor.y = p.y;
+            S.notaFoco = dentroNota(p.x, p.y);
+        });
+        remota.addEventListener('keydown', (e) => {
+            if (S.b !== 'sessao') return;
+            if (e.ctrlKey && e.altKey && e.key === 'End') return;
+            if (!(S.perms & 2)) { if (e.key.length === 1) semControle(); return; }
+            if (!S.notaFoco) { if (e.key.length === 1) toast('B', 'Click inside Notepad first'); return; }
+            if (e.key === 'Backspace') { S.nota = S.nota.slice(0, -1); e.preventDefault(); }
+            else if (e.key === 'Enter') { S.nota += '\n'; e.preventDefault(); }
+            else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) { S.nota = (S.nota + e.key).slice(-600); e.preventDefault(); }
+        });
+        function dentroNota(x, y) { return x >= NOTA.x && x <= NOTA.x + NOTA.w && y >= NOTA.y + 26 && y <= NOTA.y + NOTA.h; }
+
+        // ---------- laço de desenho: host a cada quadro, visualizador a ~30 fps ----------
+        let ultimoRem = 0, quadros = 0, ultimoStat = performance.now();
+        function laco(agora) {
+            desenharHost(deskA, false);
+            if (S.b === 'sessao' && agora - ultimoRem >= 33) {
+                ultimoRem = agora; quadros++;
+                // A qualidade reduz a resolução enviada (como a escala /1, /2, /4 do app)
+                const f = forcarQuadro > 0 ? 1 : 0.35 + 0.65 * (S.q - 30) / 55;
+                if (forcarQuadro > 0) forcarQuadro--;
+                off.width = Math.max(1, Math.round(W * f)); off.height = Math.max(1, Math.round(H * f));
+                offCtx.setTransform(f, 0, 0, f, 0, 0);
+                desenharHost(offCtx, true);
+                remCtx.fillStyle = '#121316'; remCtx.fillRect(0, 0, RW, RH);
+                remCtx.imageSmoothingEnabled = true;
+                remCtx.drawImage(off, ox, oy, W * esc2, H * esc2);
+            }
+            requestAnimationFrame(laco);
+        }
+        // Estatísticas do visualizador (como no app: fps recebidos, RTT e qualidade)
+        setInterval(() => {
+            const agora = performance.now();
+            const fps = Math.round(quadros * 1000 / Math.max(1, agora - ultimoStat));
+            quadros = 0; ultimoStat = agora;
+            $('vStats').textContent = S.b === 'sessao' ? fps + ' fps · ' + (9 + Math.round(Math.random() * 7)) + ' ms · q' + S.q : '';
+        }, 500);
+
+        desenharB();
+        renderA(); renderB();
+        requestAnimationFrame(laco);
+        setInterval(desenharB, 30000); // relógio da barra de tarefas
+    })();
+    </script>
+    <script src="projeto.js"></script>
+</body>
+</html>
