@@ -1,5 +1,15 @@
 # Changelog
 
+## 14/12/2026
+
+- Novo visual (tema escuro Grafite + Esmeralda): fonte Inter, menu fixo translúcido, topo com
+  apresentação e atalhos, habilidades em etiquetas e projetos em cards. As páginas de projeto e a de
+  obrigado seguem o mesmo tema; as simulações mantêm as cores de cada app.
+- Projetos reorganizados por tipo, em grade 3×3.
+- Novo projeto: Realm (RPG de ação em Godot), com demonstração jogável no navegador limitada ao
+  primeiro mapa.
+- Card de roadmap: app de acesso remoto (em planejamento).
+
 ## 02/12/2026
 
 - Novo projeto: Calculadora DCA (bitcoin, ouro e principais criptomoedas, preços atualizados de

@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gabriel Menge | Desenvolvedor Full Stack</title>
     
+    <meta name="theme-color" content="#0a0a0b">
+
     <!-- CSS do Projeto -->
     <link rel="stylesheet" href="styles.css">
     
@@ -13,125 +15,99 @@
     <script src="i18n.js"></script>
 </head>
 <body>
-    <header>
-        <div data-idioma></div>
-        <div class="header-content">
-            <h1>Gabriel Menge</h1>
-            <p>Desenvolvedor Full Stack</p>
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">gabriel<span>.</span>menge</a>
+            <ul>
+                <li><a href="#skills">Habilidades</a></li>
+                <li><a href="#projects">Projetos</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+            <div data-idioma></div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="wrap">
+            <span class="badge"><i class="fa-solid fa-circle"></i> Disponível para novos projetos</span>
+            <h1>Gabriel Menge<span class="role">Desenvolvedor Full Stack</span></h1>
+            <p class="lead" data-t="missao">Desenvolvo softwares e rotinas de automação sob medida para eliminar processos manuais e destravar a eficiência operacional do seu negócio. Meu foco é transformar problemas operacionais em soluções tecnológicas práticas, integradas e escaláveis.</p>
+            <div class="cta">
+                <a href="#projects" class="btn btn-primary">Ver projetos <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#contact" class="btn btn-ghost">Entre em contato</a>
+                <a href="https://github.com/gmenge" target="_blank" rel="noopener" class="icon-link" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://linkedin.com/in/gabrielmenge" target="_blank" rel="noopener" class="icon-link" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
         </div>
     </header>
 
-    <nav>
-        <ul>
-            <li><a href="#skills">Habilidades</a></li>
-            <li><a href="#benefits">Missão</a></li>
-            <li><a href="#projects">Meus Projetos</a></li>
-            <li><a href="#contact">Contato</a></li>
-            <li><a href="#info">Informações</a></li>
-        </ul>
-    </nav>
+    <main class="home">
 
-    <main>
-        
         <section id="skills">
-            <h2><i class="fa-solid fa-code"></i> Tecnologias & Ferramentas</h2>
-            <div class="skills-grid">
-                <div class="skill-item"><i class="fa-brands fa-windows"></i> C# / .NET</div>
-                <div class="skill-item"><i class="fa-solid fa-code"></i> C++</div>
-                <div class="skill-item"><i class="fa-solid fa-layer-group"></i> Qt</div>
-                <div class="skill-item"><i class="fa-brands fa-python"></i> Python</div>
-                <div class="skill-item"><i class="fa-brands fa-java"></i> Java</div>
-                <div class="skill-item"><i class="fa-brands fa-js"></i> JavaScript</div>
-                <div class="skill-item"><i class="fa-brands fa-html5"></i> HTML5</div>
-                <div class="skill-item"><i class="fa-brands fa-css3-alt"></i> CSS3</div>
-                <div class="skill-item"><i class="fa-solid fa-database"></i> SQL</div>
-                <div class="skill-item"><i class="fa-brands fa-github"></i> Git / GitHub</div>
-                <div class="skill-item"><i class="fa-solid fa-film"></i> GStreamer</div>
-                <div class="skill-item"><i class="fa-solid fa-microchip"></i> Direct3D 12</div>
-                <div class="skill-item"><i class="fa-solid fa-window-maximize"></i> WPF / XAML</div>
-                <div class="skill-item"><i class="fa-solid fa-window-restore"></i> Tkinter</div>
-                <div class="skill-item"><i class="fa-solid fa-hard-drive"></i> SQLite</div>
-                <div class="skill-item"><i class="fa-solid fa-gears"></i> GitHub Actions</div>
+            <div class="wrap">
+                <p class="eyebrow">01 / stack</p>
+                <h2>Tecnologias &amp; Ferramentas</h2>
+                <p class="sub">O que uso no dia a dia, do desktop à web.</p>
+                <div class="chips">
+                    <span class="chip"><i class="fa-brands fa-windows"></i> C# / .NET</span>
+                    <span class="chip"><i class="fa-solid fa-code"></i> C++</span>
+                    <span class="chip"><i class="fa-solid fa-layer-group"></i> Qt</span>
+                    <span class="chip"><i class="fa-brands fa-python"></i> Python</span>
+                    <span class="chip"><i class="fa-brands fa-java"></i> Java</span>
+                    <span class="chip"><i class="fa-brands fa-js"></i> JavaScript</span>
+                    <span class="chip"><i class="fa-brands fa-html5"></i> HTML5</span>
+                    <span class="chip"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                    <span class="chip"><i class="fa-solid fa-database"></i> SQL</span>
+                    <span class="chip"><i class="fa-brands fa-github"></i> Git / GitHub</span>
+                    <span class="chip"><i class="fa-solid fa-film"></i> GStreamer</span>
+                    <span class="chip"><i class="fa-solid fa-microchip"></i> Direct3D 12</span>
+                    <span class="chip"><i class="fa-solid fa-window-maximize"></i> WPF / XAML</span>
+                    <span class="chip"><i class="fa-solid fa-window-restore"></i> Tkinter</span>
+                    <span class="chip"><i class="fa-solid fa-hard-drive"></i> SQLite</span>
+                    <span class="chip"><i class="fa-solid fa-gears"></i> GitHub Actions</span>
+                    <span class="chip"><i class="fa-solid fa-gamepad"></i> Godot / GDScript</span>
+                </div>
             </div>
         </section>
 
-        <section id="benefits">
-            <h2><i class="fa-solid fa-bullseye"></i> Missão</h2>
-            <p data-t="missao">Desenvolvo softwares e rotinas de automação sob medida para eliminar processos manuais e destravar a eficiência operacional do seu negócio. Meu foco é transformar problemas operacionais em soluções tecnológicas práticas, integradas e escaláveis.</p>
-        </section>
-
         <section id="projects">
-            <h2><i class="fa-solid fa-laptop-code"></i> Meus Projetos</h2>
-            <p>Clique em um projeto para ver a prévia interativa e o repositório:</p>
-            <div class="project-buttons">
-                <div class="project-card">
-                    <a href="projetos/simplesrt.html">
-                        <button class="project-button"><i class="fa-solid fa-video"></i> SimpleSRT</button>
-                    </a>
-                    <span class="project-tech">Desktop • C# / WPF / VLC</span>
-                </div>
-
-                <div class="project-card">
-                    <a href="projetos/calculadora-solar.html">
-                        <button class="project-button"><i class="fa-solid fa-solar-panel"></i> Calculadora Solar</button>
-                    </a>
-                    <span class="project-tech">Web App • JavaScript</span>
-                </div>
-
-                <div class="project-card">
-                    <a href="projetos/dca-calc.html">
-                        <button class="project-button"><i class="fa-solid fa-chart-line"></i> Calculadora DCA</button>
-                    </a>
-                    <span class="project-tech">Web App • JavaScript / Python</span>
-                </div>
-
-                <div class="project-card">
-                    <a href="projetos/avr.html">
-                        <button class="project-button"><i class="fa-solid fa-sliders"></i> AVR</button>
-                    </a>
-                    <span class="project-tech">Produção ao vivo • C++ / Qt</span>
-                </div>
-
-                <div class="project-card">
-                    <a href="projetos/ajaremote.html">
-                        <button class="project-button"><i class="fa-solid fa-tower-broadcast"></i> AjaRemote</button>
-                    </a>
-                    <span class="project-tech">Gerenciamento • Python</span>
-                </div>
-
-                <div class="project-card">
-                    <a href="projetos/rentalapp.html">
-                        <button class="project-button"><i class="fa-regular fa-calendar-check"></i> RentalAPP</button>
-                    </a>
-                    <span class="project-tech">Gerenciamento • Python</span>
-                </div>
-                
-                <div class="project-card">
-                    <a href="projetos/ajaschedule.html">
-                        <button class="project-button"><i class="fa-regular fa-clock"></i> AjaSchedule</button>
-                    </a>
-                    <span class="project-tech">Automação • Python</span>
+            <div class="wrap">
+                <p class="eyebrow">02 / projetos</p>
+                <h2>Meus Projetos</h2>
+                <p class="sub">Clique em um projeto para ver a prévia interativa e o repositório.</p>
+                <div class="grid">
+                    <a class="card" href="projetos/rentalapp.html"><span class="ico"><i class="fa-regular fa-calendar-check"></i></span><h3>RentalAPP <i class="fa-solid fa-arrow-up-right-from-square"></i></h3><span class="tech">Gerenciamento • Python</span></a>
+                    <a class="card" href="projetos/calculadora-solar.html"><span class="ico"><i class="fa-solid fa-solar-panel"></i></span><h3>Calculadora Solar <i class="fa-solid fa-arrow-up-right-from-square"></i></h3><span class="tech">Web App • JavaScript</span></a>
+                    <a class="card" href="projetos/dca-calc.html"><span class="ico"><i class="fa-solid fa-chart-line"></i></span><h3>Calculadora DCA <i class="fa-solid fa-arrow-up-right-from-square"></i></h3><span class="tech">Web App • JavaScript / Python</span></a>
+                    <a class="card" href="projetos/ajaschedule.html"><span class="ico"><i class="fa-regular fa-clock"></i></span><h3>AjaSchedule <i class="fa-solid fa-arrow-up-right-from-square"></i></h3><span class="tech">Automação • Python</span></a>
+                    <a class="card" href="projetos/ajaremote.html"><span class="ico"><i class="fa-solid fa-tower-broadcast"></i></span><h3>AjaRemote <i class="fa-solid fa-arrow-up-right-from-square"></i></h3><span class="tech">Gerenciamento • Python</span></a>
+                    <a class="card" href="projetos/simplesrt.html"><span class="ico"><i class="fa-solid fa-video"></i></span><h3>SimpleSRT <i class="fa-solid fa-arrow-up-right-from-square"></i></h3><span class="tech">Desktop • C# / WPF / VLC</span></a>
+                    <a class="card" href="projetos/avr.html"><span class="ico"><i class="fa-solid fa-sliders"></i></span><h3>AVR <i class="fa-solid fa-arrow-up-right-from-square"></i></h3><span class="tech">Produção ao vivo • C++ / Qt</span></a>
+                    <a class="card" href="projetos/realm.html"><span class="ico"><i class="fa-solid fa-dragon"></i></span><h3>Realm <i class="fa-solid fa-arrow-up-right-from-square"></i></h3><span class="tech">Jogo • Godot / GDScript</span></a>
+                    <div class="card em-breve"><span class="ico"><i class="fa-solid fa-desktop"></i></span><span class="selo">roadmap</span><h3>Acesso Remoto</h3><span class="tech">Em breve • em planejamento</span></div>
                 </div>
             </div>
         </section>
 
         <section id="contact">
-            <h2><i class="fa-solid fa-envelope"></i> Entre em Contato</h2>
-            <form id="contact-form" action="https://formspree.io/f/moeqvnkl" method="POST">
-                <input type="text" name="name" placeholder="Seu Nome" required>
-                <input type="email" name="email" placeholder="Seu Email" required>
-                <textarea name="message" placeholder="Sua Mensagem" required></textarea>
-                <!-- Armadilha anti-spam do Formspree: invisivel para pessoas -->
-                <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-                <button type="submit" id="form-btn">Enviar Mensagem</button>
-            </form>
-        </section>
-
-        <section id="info">
-            <h2><i class="fa-solid fa-address-card"></i> Conecte-se Comigo</h2>
-            <div class="social-links">
-                <a href="https://github.com/gmenge" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
-                <a href="https://linkedin.com/in/gabrielmenge" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            <div class="wrap contact">
+                <div>
+                    <p class="eyebrow">03 / contato</p>
+                    <h2>Vamos conversar?</h2>
+                    <p class="sub">Tem um processo manual que poderia ser automatizado? Me mande uma mensagem.</p>
+                    <div class="socials">
+                        <a href="https://github.com/gmenge" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> github.com/gmenge</a>
+                        <a href="https://linkedin.com/in/gabrielmenge" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> linkedin.com/in/gabrielmenge</a>
+                    </div>
+                </div>
+                <form id="contact-form" action="https://formspree.io/f/moeqvnkl" method="POST">
+                    <input type="text" name="name" placeholder="Seu Nome" required>
+                    <input type="email" name="email" placeholder="Seu Email" required>
+                    <textarea name="message" placeholder="Sua Mensagem" required></textarea>
+                    <!-- Armadilha anti-spam do Formspree: invisivel para pessoas -->
+                    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+                    <button type="submit" id="form-btn">Enviar Mensagem</button>
+                </form>
             </div>
         </section>
     </main>

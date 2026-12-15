@@ -10,27 +10,17 @@
     gap: 12px;
 }
 
-.topo-projeto .idioma button {
-    border-color: #ccc;
-    color: #555;
-}
-
-.topo-projeto .idioma button.on {
-    border-color: #57b846;
-    color: #fff;
-}
-
 .voltar {
-    color: #555;
+    color: var(--muted);
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
     display: inline-flex;
     align-items: center;
     gap: 8px;
 }
 
 .voltar:hover {
-    color: #57b846;
+    color: var(--accent);
 }
 
 .projeto-intro {
@@ -62,11 +52,12 @@
 }
 
 .tag {
-    background: #f1f5f0;
-    border: 1px solid #d7e8d3;
-    color: #3d7a32;
-    font-size: 0.82em;
-    font-weight: bold;
+    background: var(--accent-soft);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.78em;
+    font-weight: 500;
     padding: 4px 12px;
     border-radius: 999px;
 }
@@ -82,32 +73,45 @@
     align-items: center;
     gap: 10px;
     padding: 12px 20px;
-    border-radius: 8px;
-    font-weight: bold;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-weight: 600;
     text-decoration: none;
-    transition: background 0.3s ease, transform 0.2s;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
 
 .botao:hover {
-    transform: scale(1.03);
+    transform: translateY(-1px);
 }
 
 .botao-repo {
-    background: #111;
-    color: #fff;
+    background: var(--surface-2);
+    border-color: var(--border);
+    color: var(--text);
 }
 
 .botao-repo:hover {
-    background: #333;
+    border-color: var(--accent);
 }
 
 .botao-app {
-    background: #57b846;
-    color: #fff;
+    background: var(--accent);
+    color: var(--accent-ink);
 }
 
 .botao-app:hover {
-    background: #45a035;
+    background: var(--accent-hover);
+}
+
+.botao-privado {
+    background: transparent;
+    border: 1px dashed var(--border);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.botao-privado:hover {
+    transform: none;
 }
 
 /* Área da simulação */
@@ -122,15 +126,15 @@
 
 .aviso-demo {
     font-size: 0.9em;
-    color: #777 !important;
+    color: var(--muted) !important;
 }
 
 /* Moldura de janela do Windows */
 .janela {
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-    border: 1px solid #222;
+    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.6);
+    border: 1px solid #2a2a30;
     margin-top: 20px;
     font-family: 'Segoe UI', 'Helvetica', Arial, sans-serif;
     text-align: left;
@@ -252,12 +256,12 @@ body.tem-cheia {
 }
 
 .botao-cheia {
-    background: #444;
-    color: #fff;
-    border: 0;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 8px 14px;
-    font-weight: bold;
+    font: 600 0.9em 'Inter', system-ui, sans-serif;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -265,13 +269,14 @@ body.tem-cheia {
 }
 
 .botao-cheia:hover {
-    background: #57b846;
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 .dica-girar {
     display: none;
     font-size: 0.85em;
-    color: #777;
+    color: var(--muted);
     margin-right: auto;
 }
 
@@ -301,14 +306,14 @@ body.tem-cheia {
 .recursos li {
     position: relative;
     padding-left: 28px;
-    color: #444;
+    color: var(--text);
 }
 
 .recursos li::before {
     content: '✔';
     position: absolute;
     left: 0;
-    color: #57b846;
+    color: var(--accent);
     font-weight: bold;
 }
 
@@ -337,5 +342,20 @@ body.tem-cheia {
 
     .pe-janela {
         flex-wrap: wrap;
+    }
+}
+
+/* Caixas com respiro nas laterais quando a tela é mais estreita que a largura máxima */
+.projeto-intro,
+.demo,
+.recursos {
+    width: calc(100% - 32px);
+}
+
+@media (max-width: 768px) {
+    .projeto-intro,
+    .demo,
+    .recursos {
+        width: calc(100% - 20px);
     }
 }

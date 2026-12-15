@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0b">
     <title>Mensagem Enviada | Gabriel Menge</title>
     
     <!-- CSS do Projeto -->
@@ -13,66 +14,52 @@
     <style>
         .thank-you-container {
             text-align: center;
-            padding: 60px 20px;
+            padding: 60px 24px;
+            max-width: 640px;
+            margin: 80px auto;
         }
 
         .thank-you-icon {
-            font-size: 4em;
-            color: #57b846;
+            width: 72px;
+            height: 72px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 18px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 2em;
             margin-bottom: 20px;
         }
 
         .thank-you-title {
-            font-size: 2em;
-            color: #222;
-            margin-bottom: 15px;
+            font-size: 1.9em;
+            margin-bottom: 12px !important;
         }
 
         .thank-you-text {
-            font-size: 1.1em;
-            color: #555;
-            max-width: 600px;
-            margin: 0 auto 30px auto;
-            line-height: 1.6;
-        }
-
-        .btn-home {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: #57b846;
-            color: #fff;
-            text-decoration: none;
-            padding: 14px 28px;
-            font-weight: bold;
-            border-radius: 8px;
-            transition: background 0.3s ease, transform 0.2s;
-        }
-
-        .btn-home:hover {
-            background: #45a035;
-            transform: translateY(-2px);
+            font-size: 1.05em;
+            max-width: 520px;
+            margin: 0 auto 30px !important;
         }
     </style>
     <script src="i18n.js"></script>
 </head>
 <body>
-    <header>
-        <div data-idioma></div>
-        <div class="header-content">
-            <h1>Gabriel Menge</h1>
-            <p>Desenvolvedor Full Stack</p>
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">gabriel<span>.</span>menge</a>
+            <div data-idioma></div>
         </div>
-    </header>
+    </nav>
 
     <main>
         <section class="thank-you-container">
-            <i class="fa-solid fa-circle-check thank-you-icon"></i>
+            <span class="thank-you-icon"><i class="fa-solid fa-check"></i></span>
             <h2 class="thank-you-title">Mensagem Enviada com Sucesso!</h2>
             <p class="thank-you-text">
                 Obrigado pelo contato. Recebi suas informações e retornarei o seu e-mail o mais breve possível.
             </p>
-            <a href="index.html" class="btn-home">
+            <a href="index.html" class="btn btn-primary">
                 <i class="fa-solid fa-arrow-left"></i> Voltar ao Site
             </a>
         </section>

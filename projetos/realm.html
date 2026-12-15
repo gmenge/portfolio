@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0b">
+    <title>Realm | Gabriel Menge</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="projeto.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <style>
+        .jogo { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0d0b09; }
+        .jogo iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+        .capa {
+            position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+            background: linear-gradient(rgba(10, 8, 6, 0.55), rgba(10, 8, 6, 0.75)), url("media/realm-capa.jpg") center / cover;
+            color: #f3e9d2; text-align: center; padding: 20px; font-family: 'Inter', system-ui, sans-serif;
+        }
+        .capa h3 { margin: 0; font-size: 1.6em; letter-spacing: 0.04em; }
+        .capa p { margin: 0; color: #d8ccb2 !important; font-size: 0.95em; max-width: 520px; }
+        .jogar {
+            display: inline-flex; align-items: center; gap: 10px; cursor: pointer; border: 0; border-radius: 10px;
+            background: #34d399; color: #04261a; font: 700 1.05em 'Inter', system-ui, sans-serif; padding: 13px 26px;
+            transition: transform 0.15s, background 0.2s;
+        }
+        .jogar:hover { background: #6ee7b7; transform: translateY(-1px); }
+        .capa small { color: #b9ad94; font-size: 0.8em; }
+        .controles { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 0.85em; color: var(--muted); margin-top: 12px; }
+        .controles b { color: var(--text); font-family: var(--mono); font-weight: 500; }
+        .janela.cheia .jogo { aspect-ratio: auto; flex: 1; }
+        .aviso-celular { display: none; }
+        @media (hover: none) and (pointer: coarse) { .aviso-celular { display: block; } }
+    </style>
+    <script src="../i18n.js"></script>
+    <script src="i18n/realm.js"></script>
+</head>
+<body>
+    <div class="topo-projeto"><a class="voltar" href="../index.html#projects"><i class="fa-solid fa-arrow-left"></i> Voltar ao portfólio</a><div data-idioma></div></div>
+
+    <main>
+        <section class="projeto-intro">
+            <h2><i class="fa-solid fa-dragon"></i> Realm</h2>
+            <p data-t="realm.intro">RPG de ação cooperativo em mundo aberto, feito em Godot 4 (título provisório, em desenvolvimento). Cada mundo roda num servidor dedicado e autoritativo: os jogadores só enviam o movimento e pedidos de ação, e o servidor valida tudo. O mapa é gerado em blocos de forma determinística a partir de uma semente, então todos montam o mesmo terreno sem que ele trafegue pela rede. Itens, monstros, zonas e missões são definidos em arquivos JSON.</p>
+            <div class="tags">
+                <span class="tag">Godot 4.4</span><span class="tag">GDScript</span><span class="tag">ENet</span><span class="tag">Multiplayer autoritativo</span><span class="tag">Geração procedural</span><span class="tag">JSON</span>
+            </div>
+            <div class="acoes">
+                <span class="botao botao-privado" title="Projeto pessoal: código fechado"><i class="fa-solid fa-lock"></i> Repositório privado</span>
+            </div>
+        </section>
+
+        <section class="demo">
+            <h2><i class="fa-solid fa-gamepad"></i> Experimente</h2>
+            <p class="aviso-demo">Demonstração jogável no navegador: crie um personagem e jogue nos Campos de Trigo, o primeiro mapa do jogo. Roda tudo no seu navegador, sem servidor; o personagem fica salvo neste navegador.</p>
+            <div class="janela" id="janela-jogo">
+                <div class="janela-barra">
+                    <div class="janela-titulo"><i class="fa-solid fa-dragon" style="color:#d9a441"></i> Realm — Demonstração</div>
+                    <div class="janela-controles"><span>&#8212;</span><span class="clicavel" id="max-jogo" title="Tela cheia">&#9744;</span><span class="clicavel" id="fechar-jogo" title="Sair da tela cheia">&#10005;</span></div>
+                </div>
+                <div class="jogo" id="jogo">
+                    <div class="capa" id="capa">
+                        <h3>REALM</h3>
+                        <p>Crie seu herói, explore os Campos de Trigo, enfrente monstros e recolha o que eles deixam cair.</p>
+                        <button type="button" class="jogar" id="jogar"><i class="fa-solid fa-play"></i> Jogar demonstração</button>
+                        <small>Cerca de 70 MB na primeira vez · teclado e mouse</small>
+                        <small class="aviso-celular">No celular o jogo abre, mas precisa de teclado para jogar.</small>
+                    </div>
+                </div>
+            </div>
+            <div class="pe-janela">
+                <button type="button" class="botao-cheia" id="botao-cheia"><i class="fa-solid fa-expand"></i> Tela cheia</button>
+            </div>
+            <div class="controles">
+                <span><b>W A S D</b> andar</span><span><b>Mouse</b> mirar</span><span><b>1, 2…</b> habilidades</span><span><b>F</b> pegar itens</span><span><b>I</b> inventário</span><span><b>C</b> personagem</span><span><b>Esc</b> menu</span>
+            </div>
+        </section>
+
+        <section class="recursos">
+            <h2><i class="fa-solid fa-list-check"></i> Recursos</h2>
+            <ul>
+                <li>Seis classes (mago, necromante, druida, arqueiro, paladino e bárbaro), com habilidades liberadas por nível</li>
+                <li>Servidor dedicado sobre ENet, com sincronização a 30 Hz, interpolação e envio só do que está perto de cada jogador</li>
+                <li>Mundo em blocos gerados a partir de uma semente, com 14 zonas entre vilas, campos, florestas, pântanos e criptas</li>
+                <li>Monstros em grupos, elites com modificadores aleatórios e chefes compartilhados com tempo de retorno</li>
+                <li>Loot no chão com prioridade para quem matou, inventário com 48 espaços e 12 de equipamento</li>
+                <li>Ferreiro com refino de itens, receitas de criação, lojas, missões e estalagens</li>
+                <li>Grupos de até 6 jogadores com XP compartilhado e masmorras instanciadas por grupo</li>
+                <li>Personagens salvos no servidor, com testes automatizados e bots para teste de carga</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer><p>&copy; 2026 Gabriel Menge. Todos os direitos reservados.</p></footer>
+
+    <script>
+        // A demo (Godot, ~70 MB) só carrega quando o visitante clica em Jogar.
+        const jogo = document.getElementById('jogo');
+        const janela = document.getElementById('janela-jogo');
+        const botaoCheia = document.getElementById('botao-cheia');
+        document.getElementById('jogar').onclick = () => {
+            const f = document.createElement('iframe');
+            f.src = 'realm-demo/index.html';
+            f.title = 'Realm — Demonstração';
+            f.allow = 'fullscreen; autoplay; gamepad';
+            document.getElementById('capa').remove();
+            jogo.appendChild(f);
+            f.addEventListener('load', () => f.focus());
+        };
+        async function alternarCheia() {
+            const ligar = !janela.classList.contains('cheia');
+            janela.classList.toggle('cheia', ligar);
+            document.body.classList.toggle('tem-cheia', ligar);
+            botaoCheia.innerHTML = ligar ? '<i class="fa-solid fa-compress"></i> Sair da tela cheia' : '<i class="fa-solid fa-expand"></i> Tela cheia';
+            try {
+                if (ligar && document.documentElement.requestFullscreen && !document.fullscreenElement) await document.documentElement.requestFullscreen();
+                else if (!ligar && document.fullscreenElement) await document.exitFullscreen();
+            } catch (e) { /* sem tela cheia no navegador: fica a janela ampliada */ }
+            const f = jogo.querySelector('iframe');
+            if (f) f.focus();
+        }
+        botaoCheia.onclick = alternarCheia;
+        document.getElementById('max-jogo').onclick = alternarCheia;
+        document.getElementById('fechar-jogo').onclick = () => { if (janela.classList.contains('cheia')) alternarCheia(); };
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement && janela.classList.contains('cheia')) alternarCheia();
+        });
+    </script>
+</body>
+</html>
