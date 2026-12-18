@@ -106,14 +106,14 @@
     <footer><p>&copy; 2026 Gabriel Menge. Todos os direitos reservados.</p></footer>
 
     <script>
-        // A demo (Godot, ~75 MB) só carrega quando o visitante clica em Jogar.
+        // A demo (Godot, ~76 MB, em realm.gmenge.dev) só carrega quando o visitante clica em Jogar.
         const jogo = document.getElementById('jogo');
         const janela = document.getElementById('janela-jogo');
         const botaoCheia = document.getElementById('botao-cheia');
         const toque = matchMedia('(hover: none) and (pointer: coarse)').matches;
         document.getElementById('jogar').onclick = () => {
             const f = document.createElement('iframe');
-            f.src = 'realm-demo/index.html';
+            f.src = 'https://realm.gmenge.dev/play/';  // sempre a versão mais recente (Cloudflare Pages, projeto realm)
             f.title = 'Realm — Demonstração';
             f.allow = 'fullscreen; autoplay; gamepad';
             document.getElementById('capa').remove();
